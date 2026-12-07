@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import ProjectCard from '../ProjectCard.astro';
+import Grants from '../Grants.astro';
 import { getPublications } from '../../lib/publications';
 import { href, asset, fmtDate, t, type Lang } from '../../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
@@ -43,8 +44,18 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
 </section>
 
 <section class="navy">
+  <div class="wrap section">
+    <div class="sec-head">
+      <p class="label">(02) Funded Projects — {t(lang, '연구과제', 'Grants')}</p>
+      <a href={href(lang, 'research/') + '#grants'} class="more" style="margin:0">{t(lang, '전체 과제', 'All projects')} →</a>
+    </div>
+    <Grants lang={lang} compact />
+  </div>
+</section>
+
+<section>
   <div class="wrap section tools">
-    <p class="label" style="margin-bottom:32px">(02) Software — {t(lang, '우리가 만든 도구', 'Tools we build')}</p>
+    <p class="label" style="margin-bottom:32px">(03) Software — {t(lang, '우리가 만든 도구', 'Tools we build')}</p>
     {tools.map((s) => (
       <a href={s.data.github ?? href(lang, 'software/')} class="tool">
         <span class="y">{s.data.year}</span>
@@ -58,7 +69,7 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
 
 <section class="wrap section two">
   <div>
-    <p class="label" style="margin-bottom:24px">(03) News — {t(lang, '소식', 'News')}</p>
+    <p class="label" style="margin-bottom:24px">(04) News — {t(lang, '소식', 'News')}</p>
     {news.map((n) => (
       <a href={n.data.link ?? href(lang, 'news/')} class="row row-top">
         <span class="blue date">{fmtDate(n.data.date)}</span>
@@ -68,7 +79,7 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
     <a href={href(lang, 'news/')} class="more">{t(lang, '전체 소식', 'All news')} →</a>
   </div>
   <div>
-    <p class="label" style="margin-bottom:24px">(04) Selected Publications — {t(lang, '논문', 'Papers')}</p>
+    <p class="label" style="margin-bottom:24px">(05) Selected Publications — {t(lang, '논문', 'Papers')}</p>
     {pubs.map((p) => (
       <div class="row row-top">
         <span class="blue date">{p.year}</span>
@@ -81,7 +92,7 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
 
 <section class="join navy">
   <div class="wrap join-in">
-    <p class="label">(05) Join Us</p>
+    <p class="label">(06) Join Us</p>
     <p class="big">Join <span class="blue">Us.</span></p>
     <div class="join-row">
       <p>{t(lang, '2027년 전기 석사·박사·석박통합 대학원생을 모집합니다. 학부 연구 인턴도 상시 모집합니다.', 'We are recruiting MS, PhD and integrated PhD students for Spring 2027, and undergraduate interns year-round.')}</p>
@@ -106,16 +117,17 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   .area h3 { margin: 12px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
   .area p { margin: 0; font-size: 18px; line-height: 1.7; color: var(--body); }
   .tools { padding-block: 96px; }
-  .tool { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 32px; padding-block: 22px; border-bottom: 1px solid var(--navy-line); }
-  .tool .y { flex: 0 0 96px; font-size: 17px; color: var(--navy-accent); }
+  .tool { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .tool .y { flex: 0 0 96px; font-size: 17px; color: var(--blue-soft); }
   .tool .y:last-child { flex: 0 0 auto; font-size: 20px; }
   .tool .n { flex: 1 1 280px; font-size: clamp(40px, 5vw, 60px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
-  .tool .d { flex: 1 1 360px; font-size: 21px; line-height: 1.55; color: var(--navy-text); }
+  .tool .d { flex: 1 1 360px; font-size: 21px; line-height: 1.55; color: var(--body); }
   .two { display: flex; flex-wrap: wrap; gap: 64px; }
   .two > div { flex: 1 1 480px; min-width: 0; }
   .date { flex: 0 0 120px; font-size: 17px; }
   .two .row { flex-wrap: nowrap; }
-  .ttl { flex: 1 1 280px; font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; }
+  a.row .ttl { flex: 1 1 280px; }
+  .ttl { font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; }
   .pub { flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
   .more { display: inline-block; margin-top: 20px; font-size: 17px; font-weight: 700; color: var(--blue); }
   .join-in { display: flex; flex-direction: column; gap: 32px; padding-block: 96px; }

@@ -1,0 +1,63 @@
+---
+import { grants, isOngoing, period } from '../data/grants';
+import { asset, t, type Lang } from '../lib/i18n';
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const featured = grants.filter((g) => g.featured);
+const rest = grants.filter((g) => !g.featured);
+const funders = new Set(grants.map((g) => g.funderKo.split(' ')[0])).size;
+const ongoing = grants.filter((g) => isOngoing(g)).length;
+---
+<div class="stats">
+  <div><span class="n">{grants.length}</span><span class="l">{t(lang, '연구과제', 'Funded projects')}</span></div>
+  <div><span class="n">{ongoing}</span><span class="l">{t(lang, '진행 중', 'Ongoing')}</span></div>
+  <div><span class="n">{funders}</span><span class="l">{t(lang, '지원 기관', 'Funding bodies')}</span></div>
+</div>
+
+<div class="feat">
+  {featured.map((g) => (
+    <article class="fcard">
+      <div class="img"><img src={asset(g.image)} alt="" loading="lazy" /></div>
+      <div class="body">
+        <div class="meta"><span class="funder">{lang === 'ko' ? g.funderKo : g.funderEn}</span>{isOngoing(g) && <span class="live">{t(lang, '진행 중', 'Ongoing')}</span>}</div>
+        <h3>{lang === 'ko' ? g.titleKo : g.titleEn}</h3>
+        <span class="per">{period(g)}{g.role && ` · ${g.role[lang]}`}</span>
+      </div>
+    </article>
+  ))}
+</div>
+
+{!compact && (
+  <div class="grid">
+    {rest.map((g) => (
+      <article class="card">
+        <div class="img"><img src={asset(g.image)} alt="" loading="lazy" /></div>
+        <div class="body">
+          <div class="meta"><span class="funder">{lang === 'ko' ? g.funderKo : g.funderEn}</span>{isOngoing(g) && <span class="live">{t(lang, '진행 중', 'Ongoing')}</span>}</div>
+          <h3>{lang === 'ko' ? g.titleKo : g.titleEn}</h3>
+          <span class="per">{period(g)}{g.role && ` · ${g.role[lang]}`}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+)}
+
+<style>
+  .stats { display: flex; flex-wrap: wrap; gap: 24px 72px; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--navy-line); }
+  .stats div { display: flex; flex-direction: column; gap: 6px; }
+  .n { font-size: clamp(56px, 7vw, 96px); font-weight: 640; letter-spacing: -0.05em; line-height: 0.9; }
+  .l { font-size: 17px; color: var(--navy-text); }
+  .feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+  .fcard, .card { display: flex; flex-direction: column; background: rgba(255,255,255,0.04); border: 1px solid var(--navy-line); }
+  .img { aspect-ratio: 16 / 10; overflow: hidden; background: #fff; }
+  .img img { width: 100%; height: 100%; object-fit: cover; }
+  .body { display: flex; flex-direction: column; gap: 12px; padding: 24px; flex-grow: 1; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .funder { font-size: 15px; font-weight: 600; color: var(--navy-accent); }
+  .live { font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--blue); color: #fff; }
+  h3 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; flex-grow: 1; }
+  .fcard h3 { font-size: 24px; }
+  .per { font-size: 15px; color: var(--navy-text); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 24px; }
+  .card h3 { font-size: 19px; }
+</style>
