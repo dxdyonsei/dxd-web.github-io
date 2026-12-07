@@ -96,29 +96,30 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   .hero-main h1 { flex: 1 1 560px; }
   .hero-main img { flex: 1 1 420px; min-width: 0; max-width: 620px; width: 100%; height: auto; }
   .hero-sub { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); align-items: baseline; }
-  .lead { flex: 1 1 360px; margin: 0; font-size: 24px; line-height: 1.35; font-weight: 500; letter-spacing: -0.03em; }
-  .body { flex: 1 1 320px; margin: 0; font-size: 16px; line-height: 1.7; color: var(--body); }
+  .lead { flex: 1 1 420px; margin: 0; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.35; font-weight: 500; letter-spacing: -0.03em; }
+  .body { flex: 1 1 360px; margin: 0; font-size: 19px; line-height: 1.7; color: var(--body); }
   .band-in { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-block: 28px; font-size: clamp(22px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
   .slash { color: var(--blue); }
   .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 40px; }
   .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
   .area { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--white); padding-top: 20px; }
   .area h3 { margin: 12px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
-  .area p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--body); }
+  .area p { margin: 0; font-size: 18px; line-height: 1.7; color: var(--body); }
   .tools { padding-block: 96px; }
   .tool { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 32px; padding-block: 22px; border-bottom: 1px solid var(--navy-line); }
-  .tool .y { flex: 0 0 96px; font-size: 15px; color: var(--navy-accent); }
+  .tool .y { flex: 0 0 96px; font-size: 17px; color: var(--navy-accent); }
   .tool .y:last-child { flex: 0 0 auto; font-size: 20px; }
   .tool .n { flex: 1 1 280px; font-size: clamp(40px, 5vw, 60px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
-  .tool .d { flex: 1 1 320px; font-size: 16px; line-height: 1.6; color: var(--navy-text); }
+  .tool .d { flex: 1 1 320px; font-size: 18px; line-height: 1.6; color: var(--navy-text); }
   .two { display: flex; flex-wrap: wrap; gap: 64px; }
   .two > div { flex: 1 1 480px; min-width: 0; }
-  .date { flex: 0 0 110px; font-size: 15px; }
-  .ttl { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; }
-  .pub { flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
-  .more { display: inline-block; margin-top: 20px; font-size: 15px; font-weight: 700; color: var(--blue); }
+  .date { flex: 0 0 120px; font-size: 17px; }
+  .two .row { flex-wrap: nowrap; }
+  .ttl { flex: 1 1 280px; font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; }
+  .pub { flex: 1 1 300px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; }
+  .more { display: inline-block; margin-top: 20px; font-size: 17px; font-weight: 700; color: var(--blue); }
   .join-in { display: flex; flex-direction: column; gap: 32px; padding-block: 96px; }
   .big { margin: 0; font-size: clamp(64px, 11vw, 168px); line-height: 0.9; font-weight: 640; letter-spacing: -0.05em; }
   .join-row { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
-  .join-row p { margin: 0; font-size: 17px; line-height: 1.65; max-width: 520px; color: var(--navy-text); }
+  .join-row p { margin: 0; font-size: 19px; line-height: 1.65; max-width: 520px; color: var(--navy-text); }
 </style>
