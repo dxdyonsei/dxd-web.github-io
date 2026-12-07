@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { t, type Lang } from '../../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
-const items = (await getCollection('software')).sort((a, b) => b.data.year.localeCompare(a.data.year));
+const items = (await getCollection('software')).sort((a, b) => b.data.year.localeCompare(a.data.year) || a.data.order - b.data.order);
 ---
 <section class="wrap page-head">
   <p class="label">(03) Software — {t(lang, '소프트웨어', 'Software')}</p>
@@ -31,7 +31,7 @@ const items = (await getCollection('software')).sort((a, b) => b.data.year.local
   .tool { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 32px; padding-block: 28px; border-bottom: 1px solid var(--navy-line); }
   .y { flex: 0 0 96px; font-size: 15px; color: var(--navy-accent); }
   .n { flex: 1 1 320px; margin: 0; font-size: clamp(40px, 5vw, 64px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
-  .d { flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px; font-size: 17px; line-height: 1.65; color: var(--navy-text); }
+  .d { flex: 1 1 360px; display: flex; flex-direction: column; gap: 10px; font-size: 20px; line-height: 1.55; color: var(--navy-text); }
   .d p { margin: 0; }
   .links { display: flex; gap: 16px; font-size: 15px; font-weight: 700; color: var(--navy-accent); }
 </style>

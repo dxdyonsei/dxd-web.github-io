@@ -39,6 +39,7 @@ const software = defineCollection({
     paper: z.string().optional(),
     demo: z.string().optional(),
     featured: z.boolean().default(false),
+    order: z.number().default(100),
   }),
 });
 

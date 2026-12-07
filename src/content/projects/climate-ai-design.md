@@ -9,7 +9,7 @@ image: /images/projects/climate-ai-design/01.jpg
 order: 4
 keywords: ["Climate-AI-Design", "Platform", "Energy", "Beta"]
 publications: []
-software: []
+software: ["cad"]
 # link: https://...
 gallery:
   - src: /images/projects/climate-ai-design/01.jpg

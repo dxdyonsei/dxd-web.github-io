@@ -9,7 +9,7 @@ image: /images/projects/rag-llm/01.jpg
 order: 2
 keywords: ["RAG", "LLM", "BPS", "CFD"]
 publications: []
-software: []
+software: ["sparc"]
 # link: https://...
 gallery:
   - src: /images/projects/rag-llm/01.jpg
