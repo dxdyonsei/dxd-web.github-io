@@ -5,7 +5,7 @@ summary: "Climate-AI-Design. 연구실의 시뮬레이션 엔진과 데이터를
 summaryEn: "Climate-AI-Design. A web platform that brings our simulation engines and data together so designers can explore building energy and climate-responsive design on a map (beta)."
 platform: "Web"
 featured: true
-order: 1
+order: 3
 # github: https://github.com/...
 # demo: https://...
 ---
