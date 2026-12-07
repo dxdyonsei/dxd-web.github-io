@@ -82,10 +82,10 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   </div>
 </section>
 
-<section class="join">
+<section class="join navy">
   <div class="wrap join-in">
-    <p class="label" style="color:var(--black);font-weight:700">(05) Join — {t(lang, '함께하기', 'Join us')}</p>
-    {lang === 'ko' ? <p class="big">함께 연구할<br />사람을 찾습니다.</p> : <p class="big">Come build<br />the future with us.</p>}
+    <p class="label">(05) Join — {t(lang, '함께하기', 'Join us')}</p>
+    {lang === 'ko' ? <p class="big">함께 연구할<br />사람을 <span class="blue">찾습니다.</span></p> : <p class="big">Come build<br />the future <span class="blue">with us.</span></p>}
     <div class="join-row">
       <p>{t(lang, '2027년 전기 석사·박사·석박통합 대학원생을 모집합니다. 학부 연구 인턴도 상시 모집합니다.', 'We are recruiting MS, PhD and integrated PhD students for Spring 2027, and undergraduate interns year-round.')}</p>
       <a href={href(lang, 'join/')} class="cta">{t(lang, '지원 안내', 'How to apply')} →</a>
@@ -99,28 +99,27 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   .hero-main h1 { flex: 1 1 560px; }
   .hero-main img { flex: 1 1 420px; min-width: 0; max-width: 620px; width: 100%; height: auto; }
   .hero-sub { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); align-items: baseline; }
-  .lead { flex: 1 1 360px; margin: 0; font-size: 26px; line-height: 1.35; font-weight: 500; letter-spacing: -0.03em; }
-  .body { flex: 1 1 320px; margin: 0; font-size: 14px; line-height: 1.7; color: var(--body); }
-  .band-in { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-block: 28px; font-size: clamp(24px, 3vw, 40px); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; }
-  .slash { color: #4d9bff; }
+  .lead { flex: 1 1 360px; margin: 0; font-size: 24px; line-height: 1.35; font-weight: 500; letter-spacing: -0.03em; }
+  .body { flex: 1 1 320px; margin: 0; font-size: 16px; line-height: 1.7; color: var(--body); }
+  .band-in { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-block: 28px; font-size: clamp(22px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
+  .slash { color: var(--blue); }
   .area { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--white); padding-top: 20px; }
-  .area h3 { margin: 12px 0 0; font-size: 30px; letter-spacing: -0.035em; }
-  .area p { margin: 0; font-size: 14px; line-height: 1.7; color: var(--body); }
+  .area h3 { margin: 12px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
+  .area p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--body); }
   .tools { padding-block: 96px; }
   .tool { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 32px; padding-block: 22px; border-bottom: 1px solid var(--navy-line); }
-  .tool .y { flex: 0 0 96px; font-size: 13px; color: var(--navy-accent); }
+  .tool .y { flex: 0 0 96px; font-size: 15px; color: var(--navy-accent); }
   .tool .y:last-child { flex: 0 0 auto; font-size: 20px; }
-  .tool .n { flex: 1 1 280px; font-size: clamp(40px, 5vw, 64px); font-weight: 700; letter-spacing: -0.055em; line-height: 1; }
-  .tool .d { flex: 1 1 320px; font-size: 14px; line-height: 1.6; color: var(--navy-text); }
+  .tool .n { flex: 1 1 280px; font-size: clamp(40px, 5vw, 60px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  .tool .d { flex: 1 1 320px; font-size: 16px; line-height: 1.6; color: var(--navy-text); }
   .two { display: flex; flex-wrap: wrap; gap: 64px; }
   .two > div { flex: 1 1 480px; min-width: 0; }
-  .date { flex: 0 0 110px; font-size: 13px; }
+  .date { flex: 0 0 110px; font-size: 15px; }
   .ttl { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.4; }
-  .pub { flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
-  .more { display: inline-block; margin-top: 20px; font-size: 13px; font-weight: 700; color: var(--blue); }
-  .join { background: var(--blue); color: var(--black); }
+  .pub { flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+  .more { display: inline-block; margin-top: 20px; font-size: 15px; font-weight: 700; color: var(--blue); }
   .join-in { display: flex; flex-direction: column; gap: 32px; padding-block: 96px; }
-  .big { margin: 0; font-size: clamp(48px, 7vw, 96px); line-height: 0.98; font-weight: 700; letter-spacing: -0.055em; }
+  .big { margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1.08; font-weight: 600; letter-spacing: -0.035em; }
   .join-row { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
-  .join-row p { margin: 0; font-size: 15px; line-height: 1.6; max-width: 520px; }
+  .join-row p { margin: 0; font-size: 17px; line-height: 1.65; max-width: 520px; color: var(--navy-text); }
 </style>

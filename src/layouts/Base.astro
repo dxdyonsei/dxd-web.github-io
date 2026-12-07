@@ -1,4 +1,5 @@
 ---
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '../styles/global.css';
 import { nav, href, asset, type Lang } from '../lib/i18n';
 import { lab } from '../data/lab';
@@ -52,11 +53,11 @@ const desc = description ?? (lang === 'ko'
   .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; }
   .brand { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
   .brand img { height: 44px; width: auto; }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 15px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
   nav a { padding-block: 12px; }
   nav .on, nav .join { color: var(--blue); }
   .lang { color: var(--muted); }
   .lang .cur { color: var(--white); }
-  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-block: 48px; font-size: 13px; line-height: 1.7; color: var(--navy-text); }
+  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-block: 48px; font-size: 15px; line-height: 1.7; color: var(--navy-text); }
   .foot img { height: 72px; width: auto; }
 </style>

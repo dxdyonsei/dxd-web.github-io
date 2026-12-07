@@ -80,16 +80,16 @@ const tabs = [['all', t(lang, '전체', 'All')], ['journal', kindLabel.journal],
   .tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; }
   .tabs button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; }
   .tabs button[aria-pressed='true'] { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
-  .search { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+  .search { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--muted); }
   .search input { min-height: 44px; width: min(280px, 60vw); border: 0; border-bottom: 1px solid var(--white); background: none; color: var(--white); font: inherit; font-size: 15px; }
-  .count { font-size: 13px; margin: 16px 0 0; }
+  .count { font-size: 15px; margin: 16px 0 0; }
   .year { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 64px; border-top: 1px solid var(--line); padding-top: 16px; }
-  .y { flex: 1 1 240px; margin: 0; font-size: clamp(64px, 7vw, 96px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.85; color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
+  .y { flex: 1 1 240px; margin: 0; font-size: clamp(64px, 7vw, 96px); font-weight: 500; letter-spacing: -0.05em; line-height: 0.85; color: transparent; -webkit-text-stroke: 1.2px var(--blue); }
   .list { flex: 999 1 640px; min-width: 0; }
   .pub { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px 0 22px; border-bottom: 1px solid var(--line); }
   .pub[hidden], .year[hidden] { display: none; }
   .k { flex: 0 0 96px; padding-top: 5px; }
-  .m { flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; }
+  .m { flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; }
   .ttl { font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
-  .links { display: flex; gap: 16px; font-size: 13px; font-weight: 700; color: var(--blue); padding-top: 4px; }
+  .links { display: flex; gap: 16px; font-size: 15px; font-weight: 700; color: var(--blue); padding-top: 4px; }
 </style>
