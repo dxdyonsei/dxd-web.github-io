@@ -1,0 +1,54 @@
+---
+import { lab } from '../../data/lab';
+import { t, type Lang } from '../../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const why = lang === 'ko' ? [
+  ['최첨단 연구', '데이터 분석, 설계, 건물 기술을 결합해 학문적 기여와 실제 문제 해결을 함께 합니다.'],
+  ['연구 환경', '고성능 컴퓨팅 자원과 최신 시뮬레이션 소프트웨어를 갖추고 있습니다.'],
+  ['협업', '다양한 배경의 동료, 멘토, 산업계와 함께 학제 간 연구를 합니다.'],
+  ['성장', '워크숍, 세미나, 네트워킹으로 학계·산업·창업 진로를 준비합니다.'],
+  ['임팩트', '도시 계획부터 지속가능성, 지능형 솔루션까지 의미 있는 프로젝트에 참여합니다.'],
+] : [
+  ['Cutting-edge research', 'Research that blends data analytics, design and building technology to solve real-world problems.'],
+  ['Facilities', 'High-performance computing and the latest simulation software.'],
+  ['Collaboration', 'Work with diverse peers, mentors and industry partners across disciplines.'],
+  ['Professional development', 'Workshops, seminars and networking for careers in academia, industry or entrepreneurship.'],
+  ['Impact', 'Projects from urban planning to sustainability and intelligent solutions.'],
+];
+---
+<section class="join">
+  <div class="wrap page-head" style="padding-bottom:96px">
+    <p class="label" style="color:var(--black);font-weight:700">(06) Join — {t(lang, '함께하기', 'Join us')}</p>
+    <h1 class="display">{t(lang, '2027 전기', 'Spring 2027')}<br />{t(lang, '대학원생 모집', 'Graduate Admissions')}</h1>
+    <p class="lede">{t(lang, '석사, 박사, 석박통합과정. 데이터 과학과 건물 환경의 경계를 넓히고 싶은 분을 찾습니다. 학부 연구 인턴도 상시 모집합니다.', "Master's, PhD and integrated PhD positions for those who want to push the boundaries of data science and the built environment. Undergraduate internships are open year-round.")}</p>
+    <a class="cta" href={`mailto:${lab.email}?subject=${encodeURIComponent('[DXD] Application')}`}>{t(lang, '이메일로 문의하기', 'Email us')} →</a>
+  </div>
+</section>
+<section class="wrap section">
+  <p class="label" style="margin-bottom:24px">{t(lang, '왜 DXD인가', 'Why DXD')}</p>
+  {why.map(([h, p], i) => (
+    <div class="row row-top">
+      <span class="blue n">{String(i + 1).padStart(2, '0')}</span>
+      <span class="h">{h}</span>
+      <span class="p">{p}</span>
+    </div>
+  ))}
+</section>
+<section class="navy">
+  <div class="wrap section contact">
+    <p class="label">{t(lang, '연락처', 'Contact')}</p>
+    <p class="big">{lab.email}</p>
+    <p class="addr">{lang === 'ko' ? `${lab.deptKo} · ${lab.addressKo}` : `${lab.deptEn} · ${lab.addressEn}`} · {lab.phone}</p>
+  </div>
+</section>
+<style>
+  .join { background: var(--blue); color: var(--black); }
+  .join .display { font-size: clamp(48px, 9vw, 140px); }
+  .lede { max-width: 640px; font-size: 17px; line-height: 1.6; margin: 40px 0 32px; }
+  .n { flex: 0 0 64px; font-size: 13px; }
+  .h { flex: 1 1 280px; font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+  .p { flex: 2 1 400px; font-size: 15px; line-height: 1.6; color: var(--body); }
+  .contact { display: flex; flex-direction: column; gap: 24px; }
+  .big { margin: 0; font-size: clamp(32px, 6vw, 80px); font-weight: 700; letter-spacing: -0.05em; word-break: break-all; }
+  .addr { margin: 0; color: var(--navy-text); font-size: 14px; }
+</style>

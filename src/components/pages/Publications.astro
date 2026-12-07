@@ -1,0 +1,95 @@
+---
+import { getPublications } from '../../lib/publications';
+import { t, type Lang } from '../../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const pubs = getPublications();
+const years = [...new Set(pubs.map((p) => p.year))];
+const kindLabel = { journal: t(lang, '저널', 'Journal'), conference: t(lang, '학회', 'Conference'), report: t(lang, '보고서', 'Report') };
+const tabs = [['all', t(lang, '전체', 'All')], ['journal', kindLabel.journal], ['conference', kindLabel.conference], ['report', t(lang, '보고서·책', 'Reports & Books')]];
+---
+<section class="wrap page-head">
+  <p class="label">(04) Publications — {t(lang, '논문', 'Papers')}</p>
+  <h1 class="display">Publications<span class="blue">.</span></h1>
+</section>
+
+<section class="wrap" style="padding-bottom:120px">
+  <div class="bar">
+    <div class="tabs" role="group" aria-label={t(lang, '분류', 'Type')}>
+      {tabs.map(([id, label], i) => <button type="button" data-kind={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+    </div>
+    <label class="search">{t(lang, '검색', 'Search')}
+      <input type="search" id="pub-q" placeholder={t(lang, '제목, 저자, 학술지', 'Title, author, venue')} />
+    </label>
+  </div>
+  <p class="count muted" id="pub-count" aria-live="polite">{pubs.length} {t(lang, '편', 'items')}</p>
+
+  {years.map((y) => (
+    <section class="year" data-year={y}>
+      <h2 class="y">{y}</h2>
+      <div class="list">
+        {pubs.filter((p) => p.year === y).map((p) => (
+          <article class="pub" data-kind={p.kind} data-text={`${p.title} ${p.authors} ${p.venue}`.toLowerCase()}>
+            <span class="k label">{kindLabel[p.kind]}</span>
+            <div class="m">
+              <span class="ttl">{p.title}</span>
+              <span class="muted">{p.authors} — <i>{p.venue}</i>{p.detail && `, ${p.detail}`}</span>
+            </div>
+            <span class="links">
+              {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI ↗</a>}
+              {p.url && <a href={p.url}>Link ↗</a>}
+              {p.pdf && <a href={p.pdf}>PDF ↗</a>}
+            </span>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</section>
+
+<script>
+  const btns = [...document.querySelectorAll<HTMLButtonElement>('.tabs button')];
+  const q = document.getElementById('pub-q') as HTMLInputElement;
+  const count = document.getElementById('pub-count')!;
+  const unit = count.textContent!.replace(/^\d+\s*/, '');
+  let kind = 'all';
+  function apply() {
+    const term = q.value.trim().toLowerCase();
+    let n = 0;
+    document.querySelectorAll<HTMLElement>('.year').forEach((sec) => {
+      let shown = 0;
+      sec.querySelectorAll<HTMLElement>('.pub').forEach((el) => {
+        const ok = (kind === 'all' || el.dataset.kind === kind) && (!term || el.dataset.text!.includes(term));
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      sec.hidden = shown === 0;
+      n += shown;
+    });
+    count.textContent = `${n} ${unit}`;
+  }
+  btns.forEach((b) => b.addEventListener('click', () => {
+    kind = b.dataset.kind!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  q.addEventListener('input', apply);
+</script>
+
+<style>
+  .bar { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; border-top: 1px solid var(--white); padding-top: 12px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  .tabs button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; }
+  .tabs button[aria-pressed='true'] { color: var(--blue); font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+  .search { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); }
+  .search input { min-height: 44px; width: min(280px, 60vw); border: 0; border-bottom: 1px solid var(--white); background: none; color: var(--white); font: inherit; font-size: 15px; }
+  .count { font-size: 13px; margin: 16px 0 0; }
+  .year { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 64px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .y { flex: 1 1 240px; margin: 0; font-size: clamp(64px, 7vw, 96px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.85; color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
+  .list { flex: 999 1 640px; min-width: 0; }
+  .pub { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 16px 0 22px; border-bottom: 1px solid var(--line); }
+  .pub[hidden], .year[hidden] { display: none; }
+  .k { flex: 0 0 96px; padding-top: 5px; }
+  .m { flex: 1 1 400px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; }
+  .ttl { font-size: 19px; font-weight: 500; line-height: 1.35; letter-spacing: -0.02em; }
+  .links { display: flex; gap: 16px; font-size: 13px; font-weight: 700; color: var(--blue); padding-top: 4px; }
+</style>

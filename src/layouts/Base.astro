@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+import { nav, href, asset, type Lang } from '../lib/i18n';
+import { lab } from '../data/lab';
+
+interface Props { lang: Lang; title?: string; active?: string; path?: string; description?: string }
+const { lang, title, active, path = '', description } = Astro.props;
+const fullTitle = title ? `${title} — ${lab.short}` : `${lab.short} — ${lab.nameEn}`;
+const desc = description ?? (lang === 'ko'
+  ? '연세대학교 건축공학과 데이터 과학·성능 기반 설계 연구실(DXD)'
+  : 'Data Science and Performance Driven Design Laboratory, Yonsei University');
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:image" content={asset('images/dxd-hero.png')} />
+  <link rel="icon" type="image/png" href={asset('images/dxd-logo.png')} />
+  <link rel="alternate" hreflang="ko" href={href('ko', path)} />
+  <link rel="alternate" hreflang="en" href={href('en', path)} />
+</head>
+<body>
+  <header class="wrap site-header">
+    <a href={href(lang)} class="brand"><img src={asset('images/dxd-logo.png')} alt="DXD 로고" height="44" /><span>DXD Lab</span></a>
+    <nav aria-label={lang === 'ko' ? '주 메뉴' : 'Main menu'}>
+      {nav.map((n) => (
+        <a href={href(lang, n.path)} aria-current={active === n.key ? 'page' : undefined} class:list={[{ on: active === n.key, join: n.key === 'join' }]}>{n[lang]}</a>
+      ))}
+      <span class="lang">
+        <a href={href('ko', path)} class:list={[{ cur: lang === 'ko' }]} lang="ko">KO</a> / <a href={href('en', path)} class:list={[{ cur: lang === 'en' }]} lang="en">EN</a>
+      </span>
+    </nav>
+  </header>
+  <main><slot /></main>
+  <footer class="navy">
+    <div class="wrap foot">
+      <img src={asset('images/dxd-logo.png')} alt="DXD 로고" height="72" />
+      <span>{lang === 'ko' ? lab.deptKo : lab.deptEn}<br />{lang === 'ko' ? lab.addressKo : lab.addressEn}</span>
+      <span>{lab.phone}<br /><a href={`mailto:${lab.email}`}>{lab.email}</a></span>
+      <span><a href={lab.instagram}>Instagram ↗</a>{lab.github && <><br /><a href={lab.github}>GitHub ↗</a></>}</span>
+    </div>
+  </footer>
+</body>
+</html>
+
+<style>
+  .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+  .brand img { height: 44px; width: auto; }
+  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; }
+  nav a { padding-block: 12px; }
+  nav .on, nav .join { color: var(--blue); }
+  .lang { color: var(--muted); }
+  .lang .cur { color: var(--white); }
+  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-block: 48px; font-size: 13px; line-height: 1.7; color: var(--navy-text); }
+  .foot img { height: 72px; width: auto; }
+</style>

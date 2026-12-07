@@ -1,0 +1,47 @@
+/* DXD Lab — modern chic. 색과 글꼴은 여기 변수만 바꾸면 전체에 반영됩니다. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+:root {
+  --black: #16181d;          /* 차콜 다크 배경 */
+  --white: #e8eaee;          /* 순백 대신 부드러운 흰색 */
+  --blue: #037cff;          /* DXD 로고 파랑 */
+  --navy: #12295a;           /* 연세 블루를 다크모드에 맞게 살짝 밝힘 */          /* 연세 블루 (PANTONE 281C) */
+  --navy-line: #2d4777;
+  --navy-text: #c9d6ee;
+  --navy-accent: #8dbbff;
+  --line: #2c3038;
+  --muted: #9399a3;
+  --body: #b9bec7;
+  --font: 'Helvetica Neue', Helvetica, Arial, 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+  --wrap: 1376px;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--black); color-scheme: dark; }
+body { margin: 0; font-family: var(--font); color: var(--white); background: var(--black); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+img { max-width: 100%; display: block; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: 32px; }
+.label { margin: 0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue); }
+.blue { color: var(--blue); }
+.muted { color: var(--muted); }
+.navy { background: var(--navy); }
+.navy .label { color: var(--navy-accent); }
+.section { padding-block: 120px; }
+.display { margin: 0; font-weight: 700; letter-spacing: -0.065em; line-height: 0.84; font-size: clamp(64px, 13vw, 200px); }
+.outline-num { font-size: 120px; font-weight: 700; line-height: 0.85; letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 1.5px var(--blue); }
+.row { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: baseline; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.row-top { border-top: 1px solid var(--line); border-bottom: 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px 32px; }
+.cta { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; background: var(--black); color: var(--white); font-size: 14px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.page-head { padding-top: 48px; padding-bottom: 72px; }
+.page-head .display { margin-top: 24px; font-size: clamp(56px, 11vw, 180px); }
+
+@media (max-width: 640px) {
+  .wrap { padding-inline: 20px; }
+  .section { padding-block: 80px; }
+  .outline-num { font-size: 88px; }
+}
