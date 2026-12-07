@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { href, asset, type Lang } from '../lib/i18n';
+interface Props { p: CollectionEntry<'projects'>; lang: Lang }
+const { p, lang } = Astro.props;
+---
+<a href={href(lang, `research/${p.id}/`)} class="card">
+  <div class="img"><img src={asset(p.data.image)} alt="" loading="lazy" /></div>
+  <div class="txt">
+    <span class="no">{p.data.no}</span>
+    <h3>{p.data.title}</h3>
+    <p>{lang === 'ko' ? p.data.summary : p.data.summaryEn}</p>
+    <span class="tag">{p.data.tag} <span aria-hidden="true">→</span></span>
+  </div>
+</a>
+<style>
+  .card { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+  .card:hover { text-decoration: none; border-color: var(--blue); transform: translateY(-4px); }
+  .img { aspect-ratio: 4 / 3; background: #ffffff; overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: contain; transition: transform .4s; }
+  .card:hover .img img { transform: scale(1.04); }
+  .txt { display: flex; flex-direction: column; gap: 10px; padding: 24px; flex-grow: 1; }
+  .no { font-size: 48px; font-weight: 500; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1.2px var(--blue); }
+  h3 { margin: 8px 0 0; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; }
+  p { margin: 0; font-size: 16px; line-height: 1.6; color: var(--body); flex-grow: 1; }
+  .tag { margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--blue-soft); }
+</style>

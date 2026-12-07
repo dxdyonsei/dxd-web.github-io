@@ -42,4 +42,22 @@ const software = defineCollection({
   }),
 });
 
-export const collections = { members, news, software };
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  schema: z.object({
+    no: z.string(),
+    title: z.string(),
+    titleKo: z.string(),
+    tag: z.string(),
+    summary: z.string(),
+    summaryEn: z.string(),
+    image: z.string(),
+    order: z.number().default(100),
+    keywords: z.array(z.string()).default([]),
+    publications: z.array(z.string()).default([]),
+    software: z.array(z.string()).default([]),
+    link: z.string().optional(),
+  }),
+});
+
+export const collections = { members, news, software, projects };

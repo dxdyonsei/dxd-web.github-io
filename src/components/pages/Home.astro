@@ -1,10 +1,11 @@
 ---
 import { getCollection } from 'astro:content';
-import { areas } from '../../data/lab';
+import ProjectCard from '../ProjectCard.astro';
 import { getPublications } from '../../lib/publications';
 import { href, asset, fmtDate, t, type Lang } from '../../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
 
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const tools = (await getCollection('software')).filter((s) => s.data.featured).sort((a, b) => b.data.year.localeCompare(a.data.year)).slice(0, 4);
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
@@ -32,16 +33,12 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
 </section>
 
 <section class="wrap section">
-  <p class="label" style="margin-bottom:48px">(01) Research — {t(lang, '연구', 'Research')}</p>
-  <div class="grid-3">
-    {areas.map((a) => (
-      <article class="area">
-        <span class="outline-num">{a.no}</span>
-        <h3>{a[lang]}</h3>
-        <span class="label muted">{lang === 'ko' ? a.en : a.ko}</span>
-        <p>{lang === 'ko' ? a.descKo : a.descEn}</p>
-      </article>
-    ))}
+  <div class="sec-head">
+    <p class="label">(01) Research — {t(lang, '연구 프로젝트', 'Projects')}</p>
+    <a href={href(lang, 'research/')} class="more" style="margin:0">{t(lang, '연구 전체', 'All research')} →</a>
+  </div>
+  <div class="pgrid">
+    {projects.map((p) => <ProjectCard p={p} lang={lang} />)}
   </div>
 </section>
 
@@ -103,6 +100,8 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   .body { flex: 1 1 320px; margin: 0; font-size: 16px; line-height: 1.7; color: var(--body); }
   .band-in { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-block: 28px; font-size: clamp(22px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
   .slash { color: var(--blue); }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 40px; }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
   .area { display: flex; flex-direction: column; gap: 16px; border-top: 1px solid var(--white); padding-top: 20px; }
   .area h3 { margin: 12px 0 0; font-size: 28px; font-weight: 600; letter-spacing: -0.03em; }
   .area p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--body); }

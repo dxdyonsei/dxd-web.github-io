@@ -1,0 +1,86 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getPublications } from '../../lib/publications';
+import { href, asset, t, type Lang } from '../../lib/i18n';
+import ProjectCard from '../ProjectCard.astro';
+interface Props { p: CollectionEntry<'projects'>; lang: Lang }
+const { p, lang } = Astro.props;
+const { Content } = await render(p);
+const pubs = getPublications().filter((x) => p.data.publications.includes(x.key));
+const sw = (await getCollection('software')).filter((s) => p.data.software.includes(s.id));
+const others = (await getCollection('projects')).filter((x) => x.id !== p.id).sort((a, b) => a.data.order - b.data.order);
+---
+<section class="wrap head">
+  <a href={href(lang, 'research/')} class="back">← {t(lang, '연구 전체', 'All research')}</a>
+  <p class="label" style="margin-top:40px">({p.data.no}) {p.data.tag}</p>
+  <h1>{p.data.title}</h1>
+  <p class="ko">{lang === 'ko' ? p.data.titleKo : ''}</p>
+  <p class="sum">{lang === 'ko' ? p.data.summary : p.data.summaryEn}</p>
+  <div class="kw">{p.data.keywords.map((k) => <span>{k}</span>)}</div>
+  {p.data.link && <a class="cta" href={p.data.link}>{t(lang, '플랫폼 바로가기', 'Open platform')} ↗</a>}
+</section>
+
+<section class="wrap"><figure class="hero"><img src={asset(p.data.image)} alt={p.data.title} /></figure></section>
+
+<section class="wrap section body"><div class="prose"><Content /></div></section>
+
+{(pubs.length > 0 || sw.length > 0) && (
+  <section class="navy">
+    <div class="wrap section rel">
+      {pubs.length > 0 && (
+        <div>
+          <p class="label">{t(lang, '관련 논문', 'Related publications')}</p>
+          {pubs.map((x) => (
+            <div class="row">
+              <span class="y">{x.year}</span>
+              <span class="pt"><span class="ttl">{x.title}</span><span class="m">{x.authors} — <i>{x.venue}</i></span></span>
+              {x.doi && <a href={`https://doi.org/${x.doi}`} class="lk">DOI ↗</a>}
+            </div>
+          ))}
+        </div>
+      )}
+      {sw.length > 0 && (
+        <div>
+          <p class="label">{t(lang, '관련 소프트웨어', 'Related software')}</p>
+          {sw.map((s) => (
+            <a href={s.data.github ?? href(lang, 'software/')} class="row">
+              <span class="y">{s.data.year}</span><span class="swn">{s.data.name}</span><span class="m">{lang === 'ko' ? s.data.summary : s.data.summaryEn}</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+<section class="wrap section">
+  <p class="label" style="margin-bottom:32px">{t(lang, '다른 프로젝트', 'Other projects')}</p>
+  <div class="grid">{others.map((o) => <ProjectCard p={o} lang={lang} />)}</div>
+</section>
+
+<style>
+  .head { padding-top: 32px; padding-bottom: 48px; }
+  .back { font-size: 15px; color: var(--muted); }
+  h1 { margin: 16px 0 0; font-size: clamp(44px, 7vw, 104px); font-weight: 640; letter-spacing: -0.045em; line-height: 0.95; }
+  .ko { margin: 16px 0 0; font-size: 24px; color: var(--muted); }
+  .sum { margin: 24px 0 0; font-size: 20px; line-height: 1.55; max-width: 760px; color: var(--body); }
+  .kw { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .kw span { border: 1px solid var(--line); padding: 6px 12px; font-size: 14px; color: var(--body); }
+  .cta { margin-top: 32px; }
+  .hero { margin: 0; background: #ffffff; padding: 32px; display: flex; justify-content: center; }
+  .hero img { max-height: 640px; width: auto; }
+  .prose { max-width: 760px; font-size: 17px; line-height: 1.8; color: var(--body); }
+  .prose :global(h2) { margin: 48px 0 12px; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; color: var(--white); }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(strong) { color: var(--white); }
+  .rel { display: flex; flex-direction: column; gap: 56px; }
+  .rel .label { margin-bottom: 8px; }
+  .row { border-bottom-color: var(--navy-line); }
+  .y { flex: 0 0 72px; font-size: 15px; color: var(--navy-accent); }
+  .pt { flex: 1 1 400px; display: flex; flex-direction: column; gap: 4px; }
+  .ttl { font-size: 18px; font-weight: 500; line-height: 1.4; }
+  .m { font-size: 15px; color: var(--navy-text); flex: 1 1 300px; }
+  .swn { flex: 0 1 240px; font-size: 28px; font-weight: 600; letter-spacing: -0.04em; }
+  .lk { font-size: 15px; font-weight: 600; color: var(--navy-accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+</style>

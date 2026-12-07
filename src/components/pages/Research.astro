@@ -1,13 +1,22 @@
 ---
-import { areas, projects } from '../../data/lab';
+import { getCollection } from 'astro:content';
+import { areas } from '../../data/lab';
+import ProjectCard from '../ProjectCard.astro';
 import { t, type Lang } from '../../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <section class="wrap page-head">
   <p class="label">(01) Research — {t(lang, '연구', 'Research')}</p>
   <h1 class="display">Research<span class="blue">.</span></h1>
 </section>
 <section class="wrap" style="padding-bottom:120px">
+  <p class="label" style="margin-bottom:32px">{t(lang, '프로젝트', 'Projects')}</p>
+  <div class="pgrid">{projects.map((p) => <ProjectCard p={p} lang={lang} />)}</div>
+</section>
+<section class="navy">
+  <div class="wrap section">
+  <p class="label" style="margin-bottom:16px">{t(lang, '연구 분야', 'Research areas')}</p>
   {areas.map((a) => (
     <article class="area">
       <span class="outline-num">{a.no}</span>
@@ -18,20 +27,13 @@ const { lang } = Astro.props as { lang: Lang };
       <p>{lang === 'ko' ? a.descKo : a.descEn}</p>
     </article>
   ))}
-</section>
-<section class="navy">
-  <div class="wrap section">
-    <p class="label" style="margin-bottom:24px">{t(lang, '프로젝트', 'Projects')}</p>
-    {projects.map((p, i) => (
-      <div class="proj"><span class="pn">{String(i + 1).padStart(2, '0')}</span><span>{p}</span></div>
-    ))}
   </div>
 </section>
 <style>
-  .area { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: end; padding-block: 40px; border-top: 1px solid var(--white); }
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .area { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: end; padding-block: 40px; border-top: 1px solid var(--navy-line); }
   .area > div { flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; }
-  .area h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); letter-spacing: -0.045em; }
-  .area p { flex: 1 1 320px; margin: 0; font-size: 15px; line-height: 1.7; color: var(--body); }
-  .proj { display: flex; gap: 32px; align-items: baseline; padding-block: 20px; border-bottom: 1px solid var(--navy-line); font-size: clamp(24px, 3vw, 40px); font-weight: 700; letter-spacing: -0.04em; }
-  .pn { font-size: 15px; font-weight: 400; color: var(--navy-accent); letter-spacing: 0; min-width: 40px; }
+  .area h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 600; letter-spacing: -0.04em; }
+  .area p { flex: 1 1 320px; margin: 0; font-size: 17px; line-height: 1.7; color: var(--navy-text); }
+  .area .label { color: var(--navy-text); }
 </style>
