@@ -82,7 +82,7 @@ export const grants: Grant[] = [
     titleKo: 'AI 영상 판독과 잔존수명 예측 기반 지하 인프라 통합 유지관리',
     titleEn: 'AI image inspection and remaining-life prediction for underground infrastructure',
     funderKo: '중소기업기술정보진흥원', funderEn: 'TIPA',
-    start: '2025-05', end: '2025-12', role: { ko: '공동연구', en: 'Joint research' },
+    start: '2025-05', end: '2025-12',
   },
 ];
 
