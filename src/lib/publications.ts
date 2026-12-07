@@ -26,6 +26,7 @@ function kindOf(type: string): Pub['kind'] {
 
 /** "Han, Jung Min and Malkawi, Ali" -> "Han, J. M., Malkawi, A." */
 function fmtAuthors(s: string) {
+  if (clean(s).trim() === 'DXD Lab') return '';
   return clean(s)
     .split(/\s+and\s+/)
     .map((a) => {

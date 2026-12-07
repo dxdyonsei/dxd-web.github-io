@@ -32,7 +32,7 @@ const tabs = [['all', t(lang, '전체', 'All')], ['journal', kindLabel.journal],
             <span class="k label">{kindLabel[p.kind]}</span>
             <div class="m">
               <span class="ttl">{p.title}</span>
-              <span class="muted">{p.authors} — <i>{p.venue}</i>{p.detail && `, ${p.detail}`}</span>
+              <span class="muted">{p.authors && `${p.authors} — `}<i>{p.venue}</i>{p.detail && `, ${p.detail}`}</span>
             </div>
             <span class="links">
               {p.doi && <a href={`https://doi.org/${p.doi}`}>DOI ↗</a>}

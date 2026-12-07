@@ -15,9 +15,11 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   <div class="hero-art">
     <img src={asset('images/dxd-hero.png')} alt={t(lang, 'DXD 연구실 아이소메트릭 일러스트', 'DXD Lab isometric illustration')} width="1800" height="1685" />
   </div>
-  <div class="wrap hero-text">
+  <div class="hero-title">
     <p class="label muted">Yonsei University — Architecture &amp; Architectural Engineering</p>
-    <h1>Data Science &amp;<br />Performance Driven Design <span class="blue">Lab</span></h1>
+    <h1>Data Science &amp;<br />Performance<br />Driven Design <span class="blue">Lab</span></h1>
+  </div>
+  <div class="wrap hero-text">
     <div class="hero-sub">
       {lang === 'ko'
         ? <p class="lead">데이터 과학, 건물 과학,<br />건축 설계를 <span class="blue">잇는</span> 연구실.</p>
@@ -85,7 +87,7 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
     {pubs.map((p) => (
       <div class="row row-top">
         <span class="blue date">{p.year}</span>
-        <span class="pub"><span class="ttl">{p.title}</span><span class="muted">{p.authors} — {p.venue}</span></span>
+        <span class="pub"><span class="ttl">{p.title}</span><span class="muted">{p.authors && `${p.authors} — `}{p.venue}</span></span>
       </div>
     ))}
     <a href={href(lang, 'publications/')} class="more">{t(lang, '전체 논문', 'All publications')} →</a>
@@ -107,8 +109,10 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   .hero { position: relative; padding-bottom: 96px; overflow: hidden; }
   .hero-art { width: 100%; margin: -72px 0 0; }
   .hero-art img { display: block; width: 100%; height: auto; }
-  .hero-text { position: relative; margin-top: clamp(-360px, -22vw, -100px); }
-  .hero-text h1 { margin: 20px 0 0; font-size: clamp(40px, 5.2vw, 80px); font-weight: 640; line-height: 1.02; letter-spacing: -0.04em; max-width: 1100px; }
+  .hero-title { position: absolute; top: clamp(16px, 3vw, 56px); right: max(24px, calc((100vw - 1320px) / 2)); text-align: right; max-width: 46%; }
+  .hero-title h1 { margin: 16px 0 0; font-size: clamp(32px, 3.6vw, 58px); font-weight: 640; line-height: 1.04; letter-spacing: -0.04em; }
+  .hero-text { position: relative; margin-top: -2vw; }
+  @media (max-width: 760px) { .hero-title { position: static; text-align: left; max-width: none; padding: 32px 24px 0; } }
   .hero-sub { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); align-items: baseline; }
   .lead { flex: 1 1 420px; margin: 0; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.35; font-weight: 500; letter-spacing: -0.03em; }
   .body { flex: 1 1 360px; margin: 0; font-size: 19px; line-height: 1.7; color: var(--body); }

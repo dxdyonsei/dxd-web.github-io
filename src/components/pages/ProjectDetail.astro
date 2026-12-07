@@ -47,7 +47,7 @@ const others = (await getCollection('projects')).filter((x) => x.id !== p.id).so
           {pubs.map((x) => (
             <div class="row">
               <span class="y">{x.year}</span>
-              <span class="pt"><span class="ttl">{x.title}</span><span class="m">{x.authors} — <i>{x.venue}</i></span></span>
+              <span class="pt"><span class="ttl">{x.title}</span><span class="m">{x.authors && `${x.authors} — `}<i>{x.venue}</i></span></span>
               {x.doi && <a href={`https://doi.org/${x.doi}`} class="lk">DOI ↗</a>}
             </div>
           ))}

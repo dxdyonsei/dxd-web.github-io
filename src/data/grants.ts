@@ -18,7 +18,7 @@ export const grants: Grant[] = [
     titleKo: '공유형 ESS 중심 디지털 트윈·양자 최적화 기반 분산 에너지 자원 통합 운영 플랫폼',
     titleEn: 'Digital twin and quantum optimization platform for shared-ESS distributed energy resources',
     funderKo: '한국에너지기술평가원', funderEn: 'KETEP',
-    start: '2026-07', end: '2028-12', role: { ko: '공동연구', en: 'Joint research' },
+    start: '2026-07', end: '2028-12',
     image: '/images/grants/ketep-ess.jpg', featured: true,
   },
   {
