@@ -17,7 +17,7 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
 <section class="pi">
   <div class="wrap pi-head">
     <p class="label">Building Environment and Design</p>
-    <h2 class="pi-name">Prof. Jungmin<br />Han<span class="blue">.</span></h2>
+    <h2 class="pi-name">Prof. Jungmin Han<span class="blue">.</span></h2>
     <p class="pi-ko">{t(lang, '한정민 교수 · 연세대학교 건축공학과', 'Assistant Professor · Yonsei University')}</p>
     <img class="pi-photo" src={asset('images/people/professor.jpg')} alt={t(lang, '한정민 교수', 'Prof. Jungmin Han')} width="576" height="720" />
     <a href="mailto:jhan@yonsei.ac.kr" class="mail">jhan@yonsei.ac.kr</a>
@@ -75,9 +75,9 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
 
 <style>
   .pi-head { text-align: center; padding-top: 72px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: center; }
-  .pi-name { margin: 20px 0 0; font-size: clamp(64px, 10vw, 152px); font-weight: 640; letter-spacing: -0.055em; line-height: 0.95; }
-  .pi-ko { margin: 24px 0 48px; font-size: 18px; color: var(--muted); }
-  .pi-photo { width: min(340px, 70vw); aspect-ratio: 4 / 5; object-fit: cover; }
+  .pi-name { margin: 16px 0 0; font-size: clamp(40px, 5vw, 72px); font-weight: 640; letter-spacing: -0.055em; line-height: 0.95; }
+  .pi-ko { margin: 16px 0 40px; font-size: 18px; color: var(--muted); }
+  .pi-photo { width: min(320px, 70vw); height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; border-radius: 50%; }
   .mail { margin-top: 24px; color: var(--blue-soft); font-size: 18px; }
   .pi-bio { max-width: 760px; margin-top: 48px; font-size: 19px; line-height: 1.8; color: var(--body); text-align: left; }
   .pi-bio :global(p) { margin: 0; }
