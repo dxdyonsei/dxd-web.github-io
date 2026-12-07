@@ -50,7 +50,7 @@ export const cv: CvSection[] = [
   ] },
   { ko: '편집위원', en: 'Editorial Board', rows: [
     { title: 'Built Environment and Power Systems', place: 'Editorial Board Member · Solarlits' },
-    { title: 'Architectural Research', place: 'Editorial Board Member' },
+    { title: 'Architectural Research', place: 'Editor · Springer Nature' },
   ] },
   { ko: '논문 심사', en: 'Invited Reviews', rows: [
     { title: 'Energy and Buildings' },
