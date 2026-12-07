@@ -30,6 +30,12 @@ export const cv: CvSection[] = [
     { year: '2018', title: 'TODAM, Board of Directors', place: "Harvard Korean Scholars' Research Talk Organization" },
   ] },
   { ko: '학술 참여', en: 'Participation', rows: [
+    { year: '2026', title: 'ASim 2026 — 6th Asia Conference of IBPSA', place: 'Singapore · 4 papers' },
+    { year: '2026', title: 'Global Fashion Management Conference 2026', place: 'Korean Hanok architecture paper' },
+    { year: '2025', title: 'Building Simulation 2025 — 19th IBPSA Conference', place: 'Brisbane, Australia · 2 papers' },
+    { year: '2025', title: 'Hallym BRAIN (Building Regional AI Network) Conference', place: 'AI-driven urban design paper' },
+    { year: '2025', title: 'Architectural Institute of Korea Autumn Conference', place: 'RAG LLM for green building materials' },
+    { year: '2024', title: 'ASim 2024 — IBPSA-Asia Conference', place: 'Building classification paper' },
     { year: '2023', title: 'Building Simulation 2023 — 18th IBPSA Conference', place: 'Shanghai, China' },
     { year: '2020', title: 'STEM Journal Club', place: 'Faculty Training and Professional Development' },
     { year: '2020', title: 'Building Performance Analysis Conference and SimBuild', place: 'ASHRAE & IBPSA-USA' },
