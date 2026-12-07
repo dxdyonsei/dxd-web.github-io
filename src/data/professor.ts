@@ -48,6 +48,10 @@ export const cv: CvSection[] = [
     { year: '2015', title: 'ACADIA 2015 Conference', place: 'Computational Ecologies' },
     { year: '2015', title: 'ISSHBE 2015 Symposium', place: 'Predictive Modeling Network for Sustainable Human-Building Ecosystems' },
   ] },
+  { ko: '편집위원', en: 'Editorial Board', rows: [
+    { title: 'Built Environment and Power Systems', place: 'Editorial Board Member · Solarlits' },
+    { title: 'Architectural Research', place: 'Editorial Board Member' },
+  ] },
   { ko: '논문 심사', en: 'Invited Reviews', rows: [
     { title: 'Energy and Buildings' },
     { title: 'Building and Environment' },
