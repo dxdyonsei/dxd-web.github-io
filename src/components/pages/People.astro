@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { roleLabel, t, asset, type Lang } from '../../lib/i18n';
+import { cv } from '../../data/professor';
 const { lang } = Astro.props as { lang: Lang };
 const all = await getCollection('members');
 const current = all.filter((m) => m.data.status === 'current').sort((a, b) => a.data.order - b.data.order);
@@ -13,27 +14,33 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
   <h1 class="display">People<span class="blue">.</span></h1>
 </section>
 
-<section class="navy">
-  <div class="wrap section prof">
-    <p class="label">Principal Investigator</p>
-    <div class="prof-in">
-      <div class="prof-name">
-        <img class="prof-photo" src={asset('images/people/professor.jpg')} alt={t(lang, '한정민 교수', 'Prof. Jungmin Han')} width="576" height="720" />
-        <h2>{t(lang, '한정민 교수', 'Prof. Jungmin Han')}</h2>
-        <p class="role">{t(lang, '연세대학교 건축공학과 조교수', 'Assistant Professor, Yonsei University')}</p>
-        <a href="mailto:jhan@yonsei.ac.kr" class="mail">jhan@yonsei.ac.kr</a>
-      </div>
-      <div class="prof-bio">
-        <p>{t(lang,
+<section class="pi">
+  <div class="wrap pi-head">
+    <p class="label">Building Environment and Design</p>
+    <h2 class="pi-name">Prof. Jungmin<br />Han<span class="blue">.</span></h2>
+    <p class="pi-ko">{t(lang, '한정민 교수 · 연세대학교 건축공학과', 'Assistant Professor · Yonsei University')}</p>
+    <img class="pi-photo" src={asset('images/people/professor.jpg')} alt={t(lang, '한정민 교수', 'Prof. Jungmin Han')} width="576" height="720" />
+    <a href="mailto:jhan@yonsei.ac.kr" class="mail">jhan@yonsei.ac.kr</a>
+    <div class="pi-bio"><p>{t(lang,
           '연세대학교 건축공학과 조교수이며 공학 인공지능 연구소에 소속되어 있습니다. 하버드 디자인대학원(GSD)에서 건축 강사로, 하버드 녹색건물·도시센터(CGBC)에서 펠로로 일했습니다. 건축물의 형상과 형상 데이터 교환 형식을 바탕으로 설계 성능을 평가하는 연구로 박사 학위를 받았고, 건물부터 도시 규모까지 지속가능한 설계 결정을 돕는 건물 성능 시뮬레이션 소프트웨어를 여러 개 개발했습니다. 딥러닝을 핵심 방법론으로 삼아 시뮬레이션 도구의 실용성을 높이고 있습니다.',
-          'Jungmin Han is an Assistant Professor in the Department of Architecture and Architectural Engineering at Yonsei University and a member of the Engineering Artificial Intelligence Research Institute. She is a former lecturer in architecture at the Harvard Graduate School of Design (GSD) and a fellow at the Harvard Center for Green Buildings and Cities (CGBC). Her doctoral dissertation focused on the geometric properties of architecture and the exchangeable data format of geometries to evaluate the performance of building designs. She has developed multiple building performance simulation (BPS) software programs for sustainable design from building to urban scales, using deep learning as her primary methodology.')}</p>
-        <dl>
-          <dt>{t(lang, '학력', 'Education')}</dt>
-          <dd>Doctor of Design, Harvard GSD (2022)<br />Master of Design, Harvard GSD (2018)<br />Master of Science, Carnegie Mellon University (2016)<br />Bachelor of Architecture, Korea National University of Arts (2013)</dd>
-          <dt>{t(lang, '자격', 'Licenses')}</dt>
-          <dd>WELL AP, LEED AP BD+C (2021) · RIBA Part I, II</dd>
-        </dl>
-      </div>
+          'Jungmin Han is an Assistant Professor in the Department of Architecture and Architectural Engineering at Yonsei University and a member of the Engineering Artificial Intelligence Research Institute. She is a former lecturer in architecture at the Harvard Graduate School of Design (GSD) and a fellow at the Harvard Center for Green Buildings and Cities (CGBC). Her doctoral dissertation focused on the geometric properties of architecture and the exchangeable data format of geometries to evaluate the performance of building designs. She has developed multiple building performance simulation (BPS) software programs for sustainable design from building to urban scales, using deep learning as her primary methodology.')}</p></div>
+  </div>
+  <div class="navy">
+    <div class="wrap cv">
+      {cv.map((sec) => (
+        <div class="cv-sec">
+          <h3 class="label">{t(lang, sec.ko, sec.en)}</h3>
+          <div class="cv-rows">
+            {sec.rows.map((r) => (
+              <div class="cv-row">
+                <span class="cv-y">{r.year ?? ''}</span>
+                <span class="cv-t">{r.title}</span>
+                <span class="cv-p">{r.place ?? ''}{r.sub && r.sub.map((x) => <span class="cv-sub">{x}</span>)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
     </div>
   </div>
 </section>
@@ -67,22 +74,26 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
 </section>
 
 <style>
-  .prof-in { display: flex; flex-wrap: wrap; gap: 48px; margin-top: 32px; }
-  .prof-name { flex: 1 1 320px; }
-  .prof-name h2 { margin: 0; font-size: clamp(40px, 5vw, 64px); letter-spacing: -0.05em; line-height: 1; }
-  .role { color: var(--navy-text); font-size: 15px; margin: 16px 0 8px; }
-  .mail { color: var(--navy-accent); font-size: 16px; }
-  .prof-bio { flex: 2 1 480px; font-size: 15px; line-height: 1.75; color: var(--navy-text); }
-  .prof-bio p { margin: 0 0 32px; }
-  dl { display: grid; grid-template-columns: 120px 1fr; gap: 12px 24px; margin: 0; font-size: 16px; border-top: 1px solid var(--navy-line); padding-top: 20px; }
-  dt { color: var(--navy-accent); font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 3px; }
-  dd { margin: 0; }
+  .pi-head { text-align: center; padding-top: 72px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: center; }
+  .pi-name { margin: 20px 0 0; font-size: clamp(64px, 10vw, 152px); font-weight: 640; letter-spacing: -0.055em; line-height: 0.95; }
+  .pi-ko { margin: 24px 0 48px; font-size: 18px; color: var(--muted); }
+  .pi-photo { width: min(340px, 70vw); aspect-ratio: 4 / 5; object-fit: cover; }
+  .mail { margin-top: 24px; color: var(--blue-soft); font-size: 18px; }
+  .pi-bio { max-width: 760px; margin-top: 48px; font-size: 19px; line-height: 1.8; color: var(--body); text-align: left; }
+  .pi-bio :global(p) { margin: 0; }
+  .cv { padding-top: 96px; padding-bottom: 96px; display: grid; gap: 72px; max-width: 1080px; }
+  .cv-sec h3 { margin: 0 0 16px; color: var(--navy-accent); }
+  .cv-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 32px; padding: 16px 0; border-top: 1px solid var(--navy-line); font-size: 18px; align-items: baseline; }
+  .cv-y { color: var(--navy-accent); font-variant-numeric: tabular-nums; font-weight: 600; }
+  .cv-t { font-weight: 600; color: #fff; }
+  .cv-p { color: var(--navy-text); }
+  .cv-sub { display: block; font-size: 16px; opacity: 0.8; margin-top: 4px; }
+  @media (max-width: 720px) { .cv-row { grid-template-columns: 56px 1fr; } .cv-p { grid-column: 2; } }
   .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 56px 32px; }
   .member { display: flex; flex-direction: column; gap: 10px; }
   .member img, .ph { width: 72%; max-width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: 12px; }
   .member img { box-shadow: 0 0 0 3px var(--black), 0 0 0 4px var(--line); }
   .topic { margin: -4px 0 4px; font-size: 17px; font-weight: 600; color: var(--blue-soft); }
-  .prof-photo { display: block; width: 100%; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 28px; }
   .ph { display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--blue); font-size: 56px; font-weight: 700; letter-spacing: -0.05em; }
   .member h3 { margin: 0; font-size: 26px; letter-spacing: -0.035em; }
   .bio { font-size: 17px; line-height: 1.655; color: var(--body); }
