@@ -11,6 +11,7 @@ const members = defineCollection({
     status: z.enum(['current', 'alumni']).default('current'),
     order: z.number().default(100),
     photo: z.string().optional(),
+    topic: z.string().optional(),
     email: z.string().optional(),
     currentPosition: z.string().optional(),
   }),

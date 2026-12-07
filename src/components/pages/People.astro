@@ -18,6 +18,7 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
     <p class="label">Principal Investigator</p>
     <div class="prof-in">
       <div class="prof-name">
+        <img class="prof-photo" src={asset('images/people/professor.jpg')} alt={t(lang, '한정민 교수', 'Prof. Jungmin Han')} width="576" height="720" />
         <h2>{t(lang, '한정민 교수', 'Prof. Jungmin Han')}</h2>
         <p class="role">{t(lang, '연세대학교 건축공학과 조교수', 'Assistant Professor, Yonsei University')}</p>
         <a href="mailto:jhan@yonsei.ac.kr" class="mail">jhan@yonsei.ac.kr</a>
@@ -47,6 +48,7 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
           : <div class="ph" aria-hidden="true">{initials(m.data.name)}</div>}
         <span class="label">{roleLabel[m.data.role][lang]}</span>
         <h3>{lang === 'ko' && m.data.nameKo ? m.data.nameKo : m.data.name}</h3>
+        {m.data.topic && <p class="topic">{m.data.topic}</p>}
         <div class="bio"><Content /></div>
       </article>
     ))}
@@ -77,8 +79,10 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
   dd { margin: 0; }
   .members { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 56px 32px; }
   .member { display: flex; flex-direction: column; gap: 10px; }
-  .member img, .ph { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 8px; }
-  .member img { filter: grayscale(1); }
+  .member img, .ph { width: 72%; max-width: 220px; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: 12px; }
+  .member img { box-shadow: 0 0 0 3px var(--black), 0 0 0 4px var(--line); }
+  .topic { margin: -4px 0 4px; font-size: 17px; font-weight: 600; color: var(--blue-soft); }
+  .prof-photo { display: block; width: 100%; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 28px; }
   .ph { display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--blue); font-size: 56px; font-weight: 700; letter-spacing: -0.05em; }
   .member h3 { margin: 0; font-size: 26px; letter-spacing: -0.035em; }
   .bio { font-size: 17px; line-height: 1.655; color: var(--body); }
