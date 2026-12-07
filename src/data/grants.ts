@@ -8,7 +8,7 @@ export type Grant = {
   start: string; // YYYY-MM
   end: string;   // YYYY-MM
   role?: { ko: string; en: string };
-  image: string;
+  image?: string;
   featured?: boolean;
 };
 
@@ -83,7 +83,6 @@ export const grants: Grant[] = [
     titleEn: 'AI image inspection and remaining-life prediction for underground infrastructure',
     funderKo: '중소기업기술정보진흥원', funderEn: 'TIPA',
     start: '2025-05', end: '2025-12', role: { ko: '공동연구', en: 'Joint research' },
-    image: '/images/grants/infra.jpg',
   },
 ];
 

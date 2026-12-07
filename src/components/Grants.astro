@@ -17,7 +17,7 @@ const ongoing = grants.filter((g) => isOngoing(g)).length;
 <div class="feat">
   {featured.map((g) => (
     <article class="fcard">
-      <div class="img"><img src={asset(g.image)} alt="" loading="lazy" /></div>
+      {g.image && <div class="img"><img src={asset(g.image)} alt="" loading="lazy" /></div>}
       <div class="body">
         <div class="meta"><span class="funder">{lang === 'ko' ? g.funderKo : g.funderEn}</span>{isOngoing(g) && <span class="live">{t(lang, '진행 중', 'Ongoing')}</span>}</div>
         <h3>{lang === 'ko' ? g.titleKo : g.titleEn}</h3>
@@ -31,7 +31,7 @@ const ongoing = grants.filter((g) => isOngoing(g)).length;
   <div class="grid">
     {rest.map((g) => (
       <article class="card">
-        <div class="img"><img src={asset(g.image)} alt="" loading="lazy" /></div>
+        {g.image && <div class="img"><img src={asset(g.image)} alt="" loading="lazy" /></div>}
         <div class="body">
           <div class="meta"><span class="funder">{lang === 'ko' ? g.funderKo : g.funderEn}</span>{isOngoing(g) && <span class="live">{t(lang, '진행 중', 'Ongoing')}</span>}</div>
           <h3>{lang === 'ko' ? g.titleKo : g.titleEn}</h3>
