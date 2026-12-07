@@ -5,12 +5,25 @@ titleKo: "도시 데이터 분석"
 tag: "GloBi"
 summary: "KoBi / GloBi: 건물과 도시 규모의 데이터 분석 플랫폼"
 summaryEn: "KoBi / GloBi: building and urban-scale data analytics platform"
-image: /images/projects/globi.png
+image: /images/projects/globi/01.jpg
 order: 1
 keywords: ["KoBi", "GloBi", "Building inventory", "Urban data"]
 publications: ["han2024dataset", "han2023dibem"]
 software: []
 # link: https://...
+gallery:
+  - src: /images/projects/globi/01.jpg
+    caption: "서울 건물 인벤토리 지도 (KoBI)"
+    captionEn: "Seoul building inventory map (KoBI)"
+  - src: /images/projects/globi/02.jpg
+    caption: "서울 건물 데이터 분포"
+    captionEn: "Distribution of Seoul building data"
+  - src: /images/projects/globi/03.jpg
+    caption: "서울 건물 형상 데이터"
+    captionEn: "Seoul building geometry data"
+  - src: /images/projects/globi/04.jpg
+    caption: "KoBI 건물 원형(archetype) 분류 워크플로"
+    captionEn: "KoBI archetype classification workflow"
 ---
 
 ## 소개

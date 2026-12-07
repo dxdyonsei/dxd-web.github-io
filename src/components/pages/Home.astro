@@ -81,8 +81,8 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
 
 <section class="join navy">
   <div class="wrap join-in">
-    <p class="label">(05) Join — {t(lang, '함께하기', 'Join us')}</p>
-    {lang === 'ko' ? <p class="big">함께 연구할<br />사람을 <span class="blue">찾습니다.</span></p> : <p class="big">Come build<br />the future <span class="blue">with us.</span></p>}
+    <p class="label">(05) Join Us</p>
+    <p class="big">Join <span class="blue">Us.</span></p>
     <div class="join-row">
       <p>{t(lang, '2027년 전기 석사·박사·석박통합 대학원생을 모집합니다. 학부 연구 인턴도 상시 모집합니다.', 'We are recruiting MS, PhD and integrated PhD students for Spring 2027, and undergraduate interns year-round.')}</p>
       <a href={href(lang, 'join/')} class="cta">{t(lang, '지원 안내', 'How to apply')} →</a>
@@ -118,7 +118,7 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   .pub { flex: 1 1 300px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
   .more { display: inline-block; margin-top: 20px; font-size: 15px; font-weight: 700; color: var(--blue); }
   .join-in { display: flex; flex-direction: column; gap: 32px; padding-block: 96px; }
-  .big { margin: 0; font-size: clamp(44px, 6vw, 84px); line-height: 1.08; font-weight: 600; letter-spacing: -0.035em; }
+  .big { margin: 0; font-size: clamp(64px, 11vw, 168px); line-height: 0.9; font-weight: 640; letter-spacing: -0.05em; }
   .join-row { display: flex; flex-wrap: wrap; gap: 32px; align-items: center; }
   .join-row p { margin: 0; font-size: 17px; line-height: 1.65; max-width: 520px; color: var(--navy-text); }
 </style>

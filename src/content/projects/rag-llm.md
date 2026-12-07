@@ -5,12 +5,25 @@ titleKo: "데이터 기반 RAG LLM AI"
 tag: "RAG LLM AI"
 summary: "BPS, CFD: 건물 설계를 위한 지능형 분석 플랫폼"
 summaryEn: "BPS, CFD: intelligent analysis platform for building design"
-image: /images/projects/rag-llm.png
+image: /images/projects/rag-llm/01.jpg
 order: 2
 keywords: ["RAG", "LLM", "BPS", "CFD"]
 publications: []
 software: []
 # link: https://...
+gallery:
+  - src: /images/projects/rag-llm/01.jpg
+    caption: "지식 그래프 구축 파이프라인"
+    captionEn: "Knowledge graph construction pipeline"
+  - src: /images/projects/rag-llm/02.jpg
+    caption: "하이브리드 지식 검색 기반 LLM 추론 구조"
+    captionEn: "LLM reasoning with hybrid knowledge retrieval"
+  - src: /images/projects/rag-llm/03.jpg
+    caption: "SPARC: 물리 기반 RAG 에너지 계산 프레임워크"
+    captionEn: "SPARC: physics-aware RAG energy calculation framework"
+  - src: /images/projects/rag-llm/04.jpg
+    caption: "RAG 보정 후 건물별 오차 변화"
+    captionEn: "Per-building error after RAG correction"
 ---
 
 ## 소개

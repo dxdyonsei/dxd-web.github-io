@@ -38,7 +38,7 @@ const desc = description ?? (lang === 'ko'
     </nav>
   </header>
   <main><slot /></main>
-  <footer class="navy">
+  <footer class="navy" style="border-top: 1px solid var(--navy-line)">
     <div class="wrap foot">
       <img src={asset('images/dxd-logo.png')} alt="DXD 로고" height="72" />
       <span>{lang === 'ko' ? lab.deptKo : lab.deptEn}<br />{lang === 'ko' ? lab.addressKo : lab.addressEn}</span>

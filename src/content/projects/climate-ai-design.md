@@ -5,12 +5,31 @@ titleKo: "시뮬레이션에서 플랫폼으로"
 tag: "Climate-AI-Design"
 summary: "데이터 기반 설계를 위한 건물·도시 에너지 플랫폼"
 summaryEn: "Building and urban energy platform for data-driven design"
-image: /images/projects/climate-ai-design.png
+image: /images/projects/climate-ai-design/01.jpg
 order: 4
 keywords: ["Climate-AI-Design", "Platform", "Energy", "Beta"]
 publications: []
 software: []
 # link: https://...
+gallery:
+  - src: /images/projects/climate-ai-design/01.jpg
+    caption: "Climate-AI-Diagram 생성 결과"
+    captionEn: "Climate-AI-Diagram generated design"
+  - src: /images/projects/climate-ai-design/02.jpg
+    caption: "생성된 건물 매스와 프로그램"
+    captionEn: "Generated massing and programs"
+  - src: /images/projects/climate-ai-design/03.jpg
+    caption: "Climate-AI-Design 플랫폼"
+    captionEn: "Climate-AI-Design platform"
+  - src: /images/projects/climate-ai-design/04.jpg
+    caption: "메인 이미지 기반 분석 다이어그램"
+    captionEn: "Analysis diagrams conditioned on the main image"
+  - src: /images/projects/climate-ai-design/05.jpg
+    caption: "26,379편 논문 코퍼스에서 근거 데이터 추출"
+    captionEn: "Extracting evidence from a 26,379-paper corpus"
+  - src: /images/projects/climate-ai-design/06.jpg
+    caption: "지식 그래프 (4,296 노드, 11,408 엣지)"
+    captionEn: "Knowledge graph (4,296 nodes, 11,408 edges)"
 ---
 
 ## 소개

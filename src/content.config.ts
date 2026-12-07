@@ -57,6 +57,7 @@ const projects = defineCollection({
     publications: z.array(z.string()).default([]),
     software: z.array(z.string()).default([]),
     link: z.string().optional(),
+    gallery: z.array(z.object({ src: z.string(), caption: z.string(), captionEn: z.string().optional() })).default([]),
   }),
 });
 
