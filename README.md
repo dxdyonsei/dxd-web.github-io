@@ -4,6 +4,8 @@
 
 한국어 페이지는 `/`, 영어 페이지는 `/en/` 아래에 있습니다.
 
+현재 주소: https://dxdyonsei.github.io/dxd-web.github-io/
+
 ## 내용 고치는 법
 
 대부분은 파일 하나를 추가하거나 고치면 끝납니다. GitHub 웹사이트에서 파일을 열고 연필 아이콘으로 바로 고쳐도 됩니다.
@@ -57,5 +59,5 @@ npm run dev     # http://localhost:4321
 ## 배포
 
 1. GitHub 저장소 Settings > Pages 에서 Source를 **GitHub Actions** 로 선택합니다.
-2. 사용자 지정 도메인 없이 쓸 때는 Settings > Secrets and variables > Actions > Variables 에 `SITE`(예: `https://dxd-yonsei.github.io`)와 `BASE_PATH`(예: `/website/`)를 넣습니다.
-3. `dxd.yonsei.ac.kr` 를 연결할 때는 Pages 설정에서 도메인을 입력하고, 학교 전산 담당에게 DNS CNAME 변경을 요청합니다. 이때 `BASE_PATH` 는 비워 둡니다.
+2. 기본값은 `SITE=https://dxdyonsei.github.io`, `BASE_PATH=/dxd-web.github-io/` 입니다. 바꾸려면 Settings > Secrets and variables > Actions > Variables 에 같은 이름으로 넣습니다.
+3. `dxd.yonsei.ac.kr` 를 연결할 때는 Pages 설정에서 도메인을 입력하고, 학교 전산 담당에게 DNS CNAME 변경을 요청합니다. 이때 Variables 에 `SITE=https://dxd.yonsei.ac.kr`, `BASE_PATH=/` 를 넣습니다.

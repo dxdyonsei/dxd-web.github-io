@@ -29,8 +29,8 @@ jobs:
           # 사용자 지정 도메인(dxd.yonsei.ac.kr)을 연결하기 전에는
           # 저장소 Settings > Variables 에서 SITE, BASE_PATH 를 설정하세요.
           # 예) SITE=https://<조직>.github.io  BASE_PATH=/<저장소이름>/
-          SITE: ${{ vars.SITE }}
-          BASE_PATH: ${{ vars.BASE_PATH }}
+          SITE: ${{ vars.SITE || 'https://dxdyonsei.github.io' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/dxd-web.github-io/' }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
