@@ -27,7 +27,7 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
   </div>
   <div class="navy">
     <div class="wrap cv">
-      {cv.map((sec) => (
+      {cv.slice(0, 3).map((sec) => (
         <div class="cv-sec">
           <h3 class="label">{t(lang, sec.ko, sec.en)}</h3>
           <div class="cv-rows">
@@ -41,6 +41,25 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
           </div>
         </div>
       ))}
+      <details class="cv-more">
+        <summary><span class="more">{t(lang, '학회 활동 · 학술 참여 · 편집위원 · 논문 심사 더 보기', 'Show service, participation, editorial board and reviews')}</span><span class="less">{t(lang, '접기', 'Show less')}</span></summary>
+        <div class="cv-more-in">
+      {cv.slice(3).map((sec) => (
+        <div class="cv-sec">
+          <h3 class="label">{t(lang, sec.ko, sec.en)}</h3>
+          <div class="cv-rows">
+            {sec.rows.map((r) => (
+              <div class="cv-row">
+                <span class="cv-y">{r.year ?? ''}</span>
+                <span class="cv-t">{r.title}</span>
+                <span class="cv-p">{r.place ?? ''}{r.sub && r.sub.map((x) => <span class="cv-sub">{x}</span>)}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -82,6 +101,14 @@ const initials = (n: string) => n.split(' ').map((p) => p[0]).join('').slice(0, 
   .pi-bio { max-width: 760px; margin-top: 48px; font-size: 19px; line-height: 1.8; color: var(--body); text-align: left; }
   .pi-bio :global(p) { margin: 0; }
   .cv { padding-top: 96px; padding-bottom: 96px; display: grid; gap: 72px; max-width: 1080px; }
+  .cv-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; padding: 14px 24px; border: 1px solid var(--navy-accent); color: var(--navy-accent); font-size: 17px; font-weight: 600; }
+  .cv-more summary::-webkit-details-marker { display: none; }
+  .cv-more summary::after { content: '+'; font-size: 22px; line-height: 1; }
+  .cv-more[open] summary::after { content: '−'; }
+  .cv-more summary:hover { background: var(--navy-accent); color: var(--navy); }
+  .cv-more .less, .cv-more[open] .more { display: none; }
+  .cv-more[open] .less { display: inline; }
+  .cv-more-in { display: grid; gap: 72px; margin-top: 56px; }
   .cv-sec h3 { margin: 0 0 16px; color: var(--navy-accent); }
   .cv-row { display: grid; grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1fr); gap: 8px 32px; padding: 16px 0; border-top: 1px solid var(--navy-line); font-size: 18px; align-items: baseline; }
   .cv-y { color: var(--navy-accent); font-variant-numeric: tabular-nums; font-weight: 600; }
