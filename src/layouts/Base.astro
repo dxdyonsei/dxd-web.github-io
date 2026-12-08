@@ -28,6 +28,7 @@ const desc = description ?? (lang === 'ko'
 <body>
   <header class="wrap site-header">
     <a href={href(lang)} class="brand"><img src={asset('images/dxd-logo.png')} alt="DXD 로고" height="44" /><span>DXD Lab</span></a>
+    <a href="https://www.yonsei.ac.kr" class="yonsei" aria-label={lang === 'ko' ? '연세대학교' : 'Yonsei University'}><img src={asset('images/yonsei-emblem-white.png')} alt="" height="36" /></a>
     <nav aria-label={lang === 'ko' ? '주 메뉴' : 'Main menu'}>
       {nav.map((n) => (
         <a href={href(lang, n.path)} aria-current={active === n.key ? 'page' : undefined} class:list={[{ on: active === n.key, join: n.key === 'join' }]}>{n[lang]}</a>
@@ -40,7 +41,7 @@ const desc = description ?? (lang === 'ko'
   <main><slot /></main>
   <footer class="navy" style="border-top: 1px solid var(--navy-line)">
     <div class="wrap foot">
-      <img src={asset('images/dxd-logo.png')} alt="DXD 로고" height="72" />
+      <span class="logos"><img src={asset('images/dxd-logo.png')} alt="DXD 로고" height="72" /><img src={asset('images/yonsei-emblem-white.png')} alt={lang === 'ko' ? '연세대학교' : 'Yonsei University'} height="64" class="ys" /></span>
       <span>{lang === 'ko' ? lab.deptKo : lab.deptEn}<br />{lang === 'ko' ? lab.addressKo : lab.addressEn}</span>
       <span>{lab.phone}<br /><a href={`mailto:${lab.email}`}>{lab.email}</a></span>
       <span><a href={lab.instagram}>Instagram ↗</a>{lab.github && <><br /><a href={lab.github}>GitHub ↗</a></>}</span>
@@ -53,6 +54,9 @@ const desc = description ?? (lang === 'ko'
   .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; }
   .brand { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
   .brand img { height: 44px; width: auto; }
+  .yonsei { display: flex; align-items: center; padding-left: 16px; margin-left: 16px; margin-right: auto; border-left: 1px solid var(--line); opacity: 0.85; }
+  .yonsei:hover { opacity: 1; }
+  .yonsei img { height: 36px; width: auto; }
   nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; font-size: 16px; font-weight: 600; letter-spacing: 0.02em; text-transform: uppercase; }
   nav a { padding-block: 12px; }
   nav .on, nav .join { color: var(--blue); }
@@ -60,4 +64,6 @@ const desc = description ?? (lang === 'ko'
   .lang .cur { color: var(--white); }
   .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-block: 48px; font-size: 15px; line-height: 1.7; color: var(--navy-text); }
   .foot img { height: 72px; width: auto; }
+  .logos { display: flex; align-items: center; gap: 20px; }
+  .foot img.ys { height: 64px; opacity: 0.9; }
 </style>
