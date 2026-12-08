@@ -10,6 +10,7 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 const tools = (await getCollection('software')).filter((s) => s.data.featured).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
 const news = (await getCollection('news')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
+import SwIcon from '../SwIcon.astro';
 ---
 <section class="hero">
   <div class="hero-art">
@@ -63,7 +64,7 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
     {tools.map((s) => (
       <a href={s.data.github ?? href(lang, 'software/')} class="tool">
         <span class="y">{s.data.year}</span>
-        <span class="n">{s.data.name}</span>
+        <span class="n"><SwIcon id={s.id} size={48} />{s.data.name}</span>
         <span class="d">{lang === 'ko' ? s.data.summary : s.data.summaryEn}</span>
         <span class="y" aria-hidden="true">↗</span>
       </a>
@@ -127,7 +128,8 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
   .tool { display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 32px; padding-block: 22px; border-bottom: 1px solid var(--line); }
   .tool .y { flex: 0 0 96px; font-size: 17px; color: var(--blue-soft); }
   .tool .y:last-child { flex: 0 0 auto; font-size: 20px; }
-  .tool .n { flex: 1 1 280px; font-size: clamp(40px, 5vw, 60px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
+  .tool .n :global(.swicon) { flex: none; color: var(--blue-soft); }
+  .tool .n { display: inline-flex; align-items: center; gap: 18px; flex: 1 1 280px; font-size: clamp(40px, 5vw, 60px); font-weight: 600; letter-spacing: -0.045em; line-height: 1; }
   .tool .d { flex: 1 1 360px; font-size: 21px; line-height: 1.55; color: var(--body); }
   .two { display: flex; flex-wrap: wrap; gap: 64px; }
   .two > div { flex: 1 1 480px; min-width: 0; }
