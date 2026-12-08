@@ -47,12 +47,12 @@ const others = (await getCollection('projects')).filter((x) => x.id !== p.id).so
           <div class="papers">
             {pubs.map((x) => (
               <a class="paper" href={x.doi ? `https://doi.org/${x.doi}` : `https://scholar.google.com/scholar?q=${encodeURIComponent(x.title)}`} target="_blank" rel="noopener">
-                <div class="sheet" aria-hidden="true">
+                {x.cover ? <img class="cover" src={asset(x.cover)} alt={x.title} loading="lazy" /> : <div class="sheet" aria-hidden="true">
                   <span class="s-venue">{x.venue}</span>
                   <span class="s-title">{x.title}</span>
                   {x.authors && <span class="s-auth">{x.authors}</span>}
                   <span class="s-lines"><b>Abstract</b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                </div>
+                </div>}
                 <span class="p-meta"><span class="p-y">{x.year}</span>{x.doi ? 'DOI ↗' : 'Scholar ↗'}</span>
               </a>
             ))}
@@ -111,6 +111,8 @@ const others = (await getCollection('projects')).filter((x) => x.id !== p.id).so
   @media (max-width: 560px) { .papers { grid-template-columns: 1fr; } }
   .paper { display: flex; flex-direction: column; gap: 10px; color: inherit; }
   .sheet { aspect-ratio: 1 / 1.25; background: #f4f5f7; color: #1b1f27; padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; border-top: 4px solid var(--blue); transition: transform .2s; }
+  .cover { width: 100%; aspect-ratio: 1 / 1.25; object-fit: cover; object-position: top; background: #fff; border-top: 4px solid var(--blue); transition: transform .2s; }
+  .paper:hover .cover { transform: translateY(-4px); }
   .paper:hover .sheet { transform: translateY(-4px); }
   .s-venue { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); font-weight: 700; }
   .s-title { font-family: Georgia, 'Times New Roman', serif; font-size: 15px; line-height: 1.3; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }

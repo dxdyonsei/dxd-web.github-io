@@ -11,6 +11,7 @@ export type Pub = {
   detail: string;
   doi?: string;
   url?: string;
+  cover?: string;
   pdf?: string;
   selected: boolean;
 };
@@ -56,6 +57,7 @@ export function getPublications(): Pub[] {
         detail,
         doi: f.doi ? clean(f.doi) : undefined,
         url: f.url ? clean(f.url) : undefined,
+        cover: f.cover ? clean(f.cover) : undefined,
         pdf: f.pdf ? clean(f.pdf) : undefined,
         selected: clean(f.keywords).includes('selected'),
       } satisfies Pub;

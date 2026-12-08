@@ -8,7 +8,7 @@ summaryEn: "3D CNN, Transformer, PINN and physics-informed RAG for urban design"
 image: /images/projects/digital-twin/01.jpg
 order: 3
 keywords: ["3D CNN", "Transformer", "PINN", "Digital twin", "Microgrid"]
-publications: ["han2025airvox", "yang2026pod", "govindarajan2025surrogate", "han2022coolvox", "han2020arinet"]
+publications: ["dxd2026qmicrogrid", "dxd2026bess", "dxd2026pqc", "dxd2026dust3r", "han2025airvox", "yang2026pod", "govindarajan2025surrogate", "han2022coolvox", "han2020arinet"]
 software: ["airvox", "coolvox", "arinet"]
 # link: https://...
 gallery:
