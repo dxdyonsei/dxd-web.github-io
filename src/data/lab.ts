@@ -8,6 +8,7 @@ export const lab = {
   addressEn: '50 Yonsei-ro, Seodaemun-gu, Seoul, Korea',
   phone: '(02) 2123-2786',
   email: 'jhan@yonsei.ac.kr',
+  contactEmail: 'dxdyonsei@gmail.com',
   instagram: 'https://www.instagram.com/dxd_yonsei',
   github: '', // 연구실 GitHub 조직 주소가 생기면 입력
 };

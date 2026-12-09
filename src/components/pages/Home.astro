@@ -1,4 +1,5 @@
 ---
+import { lab } from '../../data/lab';
 import { getCollection } from 'astro:content';
 import ProjectCard from '../ProjectCard.astro';
 import Grants from '../Grants.astro';
@@ -100,12 +101,15 @@ const pubs = getPublications().filter((p) => p.selected).slice(0, 3);
     <p class="big">Join <span class="blue">Us.</span></p>
     <div class="join-row">
       <p>{t(lang, '2027년 전기 석사·박사·석박통합 대학원생을 모집합니다. 학부 연구 인턴도 상시 모집합니다.', 'We are recruiting MS, PhD and integrated PhD students for Spring 2027, and undergraduate interns year-round.')}</p>
-      <a href={href(lang, 'join/')} class="cta">{t(lang, '지원 안내', 'How to apply')} →</a>
+      <span class="join-ctas"><a href={href(lang, 'join/')} class="cta">{t(lang, '지원 안내', 'How to apply')} →</a><a href={`mailto:${lab.contactEmail}`} class="mail-cta">Email us → {lab.contactEmail}</a></span>
     </div>
   </div>
 </section>
 
 <style>
+  .join-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .mail-cta { font-size: 18px; font-weight: 600; color: var(--navy-accent); border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .mail-cta:hover { color: #fff; }
   .hero { position: relative; padding-bottom: 64px; overflow: hidden; }
   .hero-art { width: 100%; margin: -72px 0 0; }
   .hero-art img { display: block; width: 100%; height: auto; }

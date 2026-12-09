@@ -44,7 +44,7 @@ const desc = description ?? (lang === 'ko'
       <span class="logos"><img src={asset('images/dxd-logo.png')} alt="DXD 로고" height="72" /><img src={asset('images/yonsei-emblem-white.png')} alt={lang === 'ko' ? '연세대학교' : 'Yonsei University'} height="64" class="ys" /></span>
       <span>{lang === 'ko' ? lab.deptKo : lab.deptEn}<br />{lang === 'ko' ? lab.addressKo : lab.addressEn}</span>
       <span>{lab.phone}<br /><a href={`mailto:${lab.email}`}>{lab.email}</a></span>
-      <span><a href={lab.instagram}>Instagram ↗</a>{lab.github && <><br /><a href={lab.github}>GitHub ↗</a></>}</span>
+      <span><a href={`mailto:${lab.contactEmail}`} class="foot-mail">Email us → {lab.contactEmail}</a><br /><a href={lab.instagram}>Instagram ↗</a>{lab.github && <><br /><a href={lab.github}>GitHub ↗</a></>}</span>
     </div>
   </footer>
 </body>
@@ -64,6 +64,7 @@ const desc = description ?? (lang === 'ko'
   .lang .cur { color: var(--white); }
   .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; padding-block: 48px; font-size: 15px; line-height: 1.7; color: var(--navy-text); }
   .foot img { height: 72px; width: auto; }
+  .foot-mail { color: #fff; font-weight: 600; }
   .logos { display: flex; align-items: center; gap: 20px; }
   .foot img.ys { height: 64px; opacity: 0.9; }
 </style>

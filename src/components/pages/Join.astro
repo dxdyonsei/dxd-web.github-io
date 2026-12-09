@@ -21,7 +21,7 @@ const why = lang === 'ko' ? [
     <p class="label">{t(lang, '2027 전기 대학원생 모집', 'Spring 2027 Graduate Admissions')}</p>
     <h1 class="display">Join <span class="blue">Us.</span></h1>
     <p class="lede">{t(lang, '석사, 박사, 석박통합과정. 데이터 과학과 건물 환경의 경계를 넓히고 싶은 분을 찾습니다. 학부 연구 인턴도 상시 모집합니다.', "Master's, PhD and integrated PhD positions for those who want to push the boundaries of data science and the built environment. Undergraduate internships are open year-round.")}</p>
-    <a class="cta" href={`mailto:${lab.email}?subject=${encodeURIComponent('[DXD] Application')}`}>{t(lang, '이메일로 문의하기', 'Email us')} →</a>
+    <a class="cta" style="text-transform:none;letter-spacing:0" href={`mailto:${lab.contactEmail}?subject=${encodeURIComponent('[DXD] Application')}`}>Email us → {lab.contactEmail}</a>
   </div>
 </section>
 <section class="wrap section">
@@ -37,7 +37,7 @@ const why = lang === 'ko' ? [
 <section class="navy">
   <div class="wrap section contact">
     <p class="label">{t(lang, '연락처', 'Contact')}</p>
-    <p class="big">{lab.email}</p>
+    <p class="big"><a href={`mailto:${lab.contactEmail}`}>Email us → {lab.contactEmail}</a></p>
     <p class="addr">{lang === 'ko' ? `${lab.deptKo} · ${lab.addressKo}` : `${lab.deptEn} · ${lab.addressEn}`} · {lab.phone}</p>
   </div>
 </section>
